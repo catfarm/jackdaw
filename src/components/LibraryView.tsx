@@ -259,7 +259,7 @@ export function LibraryView({
             Local Network Archive
           </p>
           <h1 className="mt-1 font-display text-3xl sm:text-4xl font-medium tracking-tight text-[var(--foreground)] text-balance">
-            Catalog & Reading Shelf
+            Library
           </h1>
         </div>
 
