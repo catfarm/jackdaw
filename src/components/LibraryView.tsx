@@ -82,8 +82,29 @@ export function LibraryView({
   const [deleteFilesFromDisk, setDeleteFilesFromDisk] = useState(true);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const toolbarRef = useRef<HTMLDivElement | null>(null);
+  const resultsTopRef = useRef<HTMLDivElement | null>(null);
   const floatingBarRef = useRef<HTMLDivElement | null>(null);
   const lastSelectedIndexRef = useRef<number | null>(null);
+
+  const scrollToResultsStart = useCallback(() => {
+    const anchor = resultsTopRef.current;
+    if (!anchor) return;
+    const headerEl = document.querySelector('header');
+    const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 64;
+    const toolbarEl = toolbarRef.current;
+    const isToolbarSticky =
+      toolbarEl && window.getComputedStyle(toolbarEl).position === 'sticky';
+    const stickyOffset =
+      headerHeight + (isToolbarSticky && toolbarEl ? toolbarEl.getBoundingClientRect().height : 0);
+    const targetY = Math.max(
+      0,
+      anchor.getBoundingClientRect().top + window.scrollY - stickyOffset
+    );
+    if (window.scrollY > targetY + 4) {
+      window.scrollTo({top: targetY, behavior: 'smooth'});
+    }
+  }, []);
 
   // Prune selections that are no longer in the visible book list
   useEffect(() => {
@@ -288,7 +309,10 @@ export function LibraryView({
       </div>
 
       {/* Streamlined Search & Filter Toolbar (sticky below top nav on desktop) */}
-      <div className="mt-6 flex flex-col gap-3 lg:sticky lg:top-16 lg:z-20 lg:-mx-6 lg:mt-3 lg:flex-row lg:items-center lg:justify-between lg:border-b lg:border-[var(--border)] lg:bg-[var(--background)]/95 lg:px-6 lg:py-3 lg:backdrop-blur-sm">
+      <div
+        ref={toolbarRef}
+        className="mt-6 flex flex-col gap-3 lg:sticky lg:top-16 lg:z-20 lg:-mx-6 lg:mt-3 lg:flex-row lg:items-center lg:justify-between lg:border-b lg:border-[var(--border)] lg:bg-[var(--background)]/95 lg:px-6 lg:py-3 lg:backdrop-blur-sm"
+      >
         <div className="relative flex-1 max-w-xl">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]"
@@ -302,6 +326,7 @@ export function LibraryView({
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
+                scrollToResultsStart();
               }
             }}
             placeholder="Search title, author, series, tag, or KOReader MD5... (Press /)"
@@ -405,6 +430,9 @@ export function LibraryView({
           </div>
         </div>
       </div>
+
+      {/* Anchor for scrolling to the start of the results below sticky chrome */}
+      <div ref={resultsTopRef} aria-hidden="true" />
 
       {/* Loading Skeleton (initial load only so refetches never collapse scroll height) */}
       {showInitialSkeleton && (
