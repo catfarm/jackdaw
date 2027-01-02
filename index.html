@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jackdaw — Archival Local Ebook Library & Sync Server</title>
+    <meta name="description" content="Self-hosted local-network archival ebook library with OPDS v2 server, KOReader Kosync, and Xteink reading session analytics." />
+    <meta property="og:title" content="Jackdaw — Archival Local Ebook Library & Sync Server" />
+    <meta property="og:description" content="Self-hosted local-network archival ebook library with OPDS v2 server, KOReader Kosync, and Xteink reading session analytics." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/src/assets/images/jackdaw_stealing_bookmark_clean_1798393702697.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/jpeg" href="/src/assets/images/jackdaw_stealing_bookmark_clean_1798393702697.jpg" />
+    <link rel="apple-touch-icon" href="/src/assets/images/jackdaw_stealing_bookmark_clean_1798393702697.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('jackdaw-theme') || localStorage.getItem('folio-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

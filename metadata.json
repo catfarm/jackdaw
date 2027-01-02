@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "Self-hosted local-network archival ebook library with OPDS v2 server, KOReader Kosync, and Xteink reading session analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

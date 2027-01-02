@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+data
+books
+incoming
+.git
+.aistudio
+.env*
+*.log
+.DS_Store

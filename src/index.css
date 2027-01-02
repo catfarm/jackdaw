@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F7F4EE;
+  --color-vellum: #FBF9F5;
+  --color-limestone: #EBE6DF;
+  --color-parchment: #DDD6CA;
+  --color-ink: #1C1917;
+  --color-ink-muted: #625B53;
+  --color-forest: #14532D;
+  --color-lapis: #1E3A8A;
+  --color-umber: #78350F;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: #F7F4EE;
+    --surface: #EFECE5;
+    --surface-elevated: #FBF9F5;
+    --foreground: #1C1917;
+    --muted: #625B53;
+    --border: #DDD6CA;
+    --border-strong: #C7BEB0;
+    --primary: #14532D;
+    --primary-hover: #104123;
+    --primary-foreground: #FBF9F5;
+    --primary-text: #14532D;
+    --primary-tint: rgba(20, 83, 45, 0.1);
+    --accent: #1E3A8A;
+    --accent-hover: #172E6E;
+    --accent-text: #1E3A8A;
+    --accent-tint: rgba(30, 58, 138, 0.1);
+    --danger-text: #B91C1C;
+    --danger-bg: #FEF2F2;
+    --danger-border: #FCA5A5;
+    --danger-fill: #B91C1C;
+    --danger-fill-hover: #991B1B;
+    --backdrop: rgba(28, 25, 23, 0.4);
+    --toast-bg: #1C1917;
+    --toast-fg: #F7F4EE;
+    --code-bg: #1C1917;
+    --code-fg: #F7F4EE;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: #141210;
+    --surface: #1D1A17;
+    --surface-elevated: #24201C;
+    --foreground: #EFECE6;
+    --muted: #A39B90;
+    --border: #332E29;
+    --border-strong: #4A433B;
+    --primary: #226B41;
+    --primary-hover: #29804E;
+    --primary-foreground: #FBF9F5;
+    --primary-text: #5EC288;
+    --primary-tint: rgba(94, 194, 136, 0.14);
+    --accent: #2E52B8;
+    --accent-hover: #3B63D1;
+    --accent-text: #86ACFA;
+    --accent-tint: rgba(134, 172, 250, 0.14);
+    --danger-text: #FCA5A5;
+    --danger-bg: rgba(185, 28, 28, 0.18);
+    --danger-border: rgba(248, 113, 113, 0.45);
+    --danger-fill: #DC2626;
+    --danger-fill-hover: #B91C1C;
+    --backdrop: rgba(8, 7, 6, 0.68);
+    --toast-bg: #EFECE6;
+    --toast-fg: #141210;
+    --code-bg: #0D0C0A;
+    --code-fg: #EFECE6;
+  }
+
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

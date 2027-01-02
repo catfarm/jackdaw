@@ -1,0 +1,20 @@
+services:
+  jackdaw:
+    build: .
+    container_name: jackdaw-library
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - JACKDAW_DATA_DIR=/app/data
+      - JACKDAW_WATCH_DIR=/app/data/watch
+      # Set to "false" on a fresh install to start with an empty library
+      - JACKDAW_SEED_SAMPLE_DATA=${JACKDAW_SEED_SAMPLE_DATA:-true}
+    volumes:
+      # Persists jackdaw.db, uploaded ebooks, covers, and watched books
+      - ./data:/app/data
+      # Optional: mount your local ebook folder directly into the watched folder
+      # - /home/youruser/Books:/app/data/watch
+
