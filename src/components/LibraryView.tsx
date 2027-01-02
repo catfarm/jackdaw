@@ -285,8 +285,8 @@ export function LibraryView({
         </div>
       </div>
 
-      {/* Streamlined Search & Filter Toolbar */}
-      <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* Streamlined Search & Filter Toolbar (sticky below top nav on desktop) */}
+      <div className="mt-6 flex flex-col gap-3 lg:sticky lg:top-16 lg:z-20 lg:-mx-6 lg:mt-3 lg:flex-row lg:items-center lg:justify-between lg:border-b lg:border-[var(--border)] lg:bg-[var(--background)]/95 lg:px-6 lg:py-3 lg:backdrop-blur-sm">
         <div className="relative flex-1 max-w-xl">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]"
