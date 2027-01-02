@@ -246,6 +246,8 @@ export function LibraryView({
   const totalHours = books.reduce((sum, b) => sum + b.stats.totalSeconds, 0);
   const hasSelection = selectedBookIds.length > 0;
   const allVisibleSelected = books.length > 0 && selectedBookIds.length === books.length;
+  const showInitialSkeleton = loading && books.length === 0;
+  const isRefetching = loading && books.length > 0;
 
   return (
     <section
@@ -297,6 +299,11 @@ export function LibraryView({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+              }
+            }}
             placeholder="Search title, author, series, tag, or KOReader MD5... (Press /)"
             aria-label="Search library"
             className="w-full rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] py-2 pl-10 pr-9 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)]/75 focus:border-[var(--primary)] focus:outline-none"
@@ -399,8 +406,8 @@ export function LibraryView({
         </div>
       </div>
 
-      {/* Loading Skeleton */}
-      {loading && (
+      {/* Loading Skeleton (initial load only so refetches never collapse scroll height) */}
+      {showInitialSkeleton && (
         <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {Array.from({length: 5}).map((_, i) => (
             <div key={i} className="animate-pulse space-y-3">
@@ -413,7 +420,7 @@ export function LibraryView({
       )}
 
       {/* Empty State */}
-      {!loading && viewMode !== 'series' && books.length === 0 && (
+      {!showInitialSkeleton && viewMode !== 'series' && books.length === 0 && (
         <div className="mt-10 rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] px-6 py-16 text-center">
           <BookOpen className="mx-auto h-8 w-8 text-[var(--muted)]" aria-hidden="true" />
           <h2 className="mt-4 font-display text-xl font-medium text-[var(--foreground)]">
@@ -450,7 +457,8 @@ export function LibraryView({
       )}
 
       {/* Stacked Series View with Bounties */}
-      {!loading && viewMode === 'series' && (
+      {!showInitialSkeleton && viewMode === 'series' && (
+        <div className={isRefetching ? 'opacity-60 transition-opacity duration-150' : 'transition-opacity duration-150'}>
         <SeriesView
           allBooks={allBooks.length > 0 ? allBooks : books}
           filteredBooks={books}
@@ -464,11 +472,12 @@ export function LibraryView({
           onOpenGuild={onOpenGuild}
           onSwitchToGrid={() => setViewMode('grid')}
         />
+        </div>
       )}
 
       {/* Grid View */}
-      {!loading && books.length > 0 && viewMode === 'grid' && (
-        <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-0 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      {!showInitialSkeleton && books.length > 0 && viewMode === 'grid' && (
+        <div className={`mt-8 grid grid-cols-2 gap-x-6 gap-y-0 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 transition-opacity duration-150 ${isRefetching ? 'opacity-60' : ''}`}>
           {books.map((book, index) => {
             const pct = book.isCompleted
               ? 100
@@ -592,8 +601,8 @@ export function LibraryView({
       )}
 
       {/* High-Density Index Table View */}
-      {!loading && books.length > 0 && viewMode === 'table' && (
-        <div className="mt-6 overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)]">
+      {!showInitialSkeleton && books.length > 0 && viewMode === 'table' && (
+        <div className={`mt-6 overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--surface-elevated)] transition-opacity duration-150 ${isRefetching ? 'opacity-60' : ''}`}>
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--surface)]/60 text-xs font-medium text-[var(--muted)]">
